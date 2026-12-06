@@ -1080,7 +1080,9 @@ always @(posedge clk )
         endcase
 
 always @(posedge clk )
-     if( (state == DECODE || state == BRK0) && RDY )
+     if( state == BRK0 && RDY )
+        adc_sbc <= 0;
+     else if( state == DECODE && RDY )
         casex( IR )
                 8'bx11x_xx01:   // SBC, ADC
                                 adc_sbc <= 1;
@@ -1089,7 +1091,9 @@ always @(posedge clk )
         endcase
 
 always @(posedge clk )
-     if( (state == DECODE || state == BRK0) && RDY )
+     if( state == BRK0 && RDY )
+        adc_bcd <= 0;
+     else if( state == DECODE && RDY )
         casex( IR )
                 8'b011x_xx01:   // ADC
                                 adc_bcd <= D;

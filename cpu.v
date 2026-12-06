@@ -446,9 +446,10 @@ always @*
 
 always @*
     case( state )
-        BRK0,   // writing to stack or memory
+        BRK0,   // writing to stack, except during reset
         BRK1,
-        BRK2,
+        BRK2:    WE = ~(res | reset);
+
         JSR0,
         JSR1,
         PUSH1,

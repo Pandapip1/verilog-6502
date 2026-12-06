@@ -147,6 +147,7 @@ reg sei;                // set interrupt
 reg clv;                // clear overflow 
 reg brk;                // doing BRK
 reg hw_int;             // BRK sequence entered by IRQ/NMI, not by the BRK opcode
+reg nmi_int;            // BRK sequence entered by NMI
 
 reg res;                // in reset
 
@@ -313,7 +314,7 @@ always @*
         BRA2:           PC_temp = { ADD, PCL };
 
         BRK2:           PC_temp =      res ? 16'hfffc : 
-                                  NMI_edge ? 16'hfffa : 16'hfffe;
+                                   nmi_int ? 16'hfffa : 16'hfffe;
 
         default:        PC_temp = PC;
     endcase
@@ -1196,6 +1197,7 @@ always @(posedge clk )
         sed <= (IR == 8'hf8);
         brk <= (IR == 8'h00);
         hw_int <= (IRQ & ~I) | NMI_edge;
+        nmi_int <= NMI_edge;
      end
 
 always @(posedge clk)
@@ -1221,7 +1223,7 @@ always @(posedge clk)
     NMI_1 <= NMI;
 
 always @(posedge clk )
-    if( NMI_edge && state == BRK3 )
+    if( NMI_edge && ((state == DECODE && RDY) || (res && state == BRK3)) )
         NMI_edge <= 0;
     else if( NMI & ~NMI_1 )
         NMI_edge <= 1;

@@ -803,8 +803,11 @@ always @(posedge clk)
         if( plp ) I <= ADD[2];
 
 /*
- * Update D flag
+ * Update D flag. D_next is D as written at this DECODE edge, so an
+ * ADC decoded right after CLD/SED/PLP gets the new value.
  */
+wire D_next = plp ? ADD[3] : cld ? 1'b0 : sed ? 1'b1 : D;
+
 always @(posedge clk ) 
     if( state == RTI2 )
         D <= DIMUX[3];
@@ -1097,7 +1100,7 @@ always @(posedge clk )
      else if( state == DECODE && RDY )
         casex( IR )
                 8'b011x_xx01:   // ADC
-                                adc_bcd <= D;
+                                adc_bcd <= D_next;
 
                 default:        adc_bcd <= 0;
         endcase

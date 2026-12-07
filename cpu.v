@@ -302,8 +302,9 @@ always @*
                             PC_temp = PC;
 
 
+        JMPI1:          PC_temp = { DIMUX, ADD + 8'd1 };
+
         JMP1,
-        JMPI1,
         JSR3,
         RTS3,           
         RTI4:           PC_temp = { DIMUX, ADD };
@@ -334,7 +335,6 @@ always @*
         BRA0,
         BRA2,
         BRK3,
-        JMPI1,
         JMP1,
         RTI4,
         RTS3:           PC_inc = 1;
@@ -426,6 +426,8 @@ always @*
     case( state )
         WRITE:   DO = ADD;
 
+        READ:    DO = DIMUX;
+
         JSR0,
         BRK0:    DO = PCH;
 
@@ -452,6 +454,7 @@ always @*
         JSR0,
         JSR1,
         PUSH1,
+        READ,
         WRITE:   WE = 1;
 
         INDX3,  // only if doing a STA, STX or STY

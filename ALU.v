@@ -39,6 +39,7 @@ wire V;
 wire Z;
 reg N;
 reg HC;
+reg COB;
 
 reg AI7;
 reg BI7;
@@ -98,11 +99,12 @@ always @(posedge clk)
 	BI7 <= temp_BI[7];
 	OUT <= temp[7:0];
 	CO  <= temp[8] | CO9;
+	COB <= temp[8];
 	N   <= temp[7];
 	HC  <= temp_HC;
     end
 
-assign V = AI7 ^ BI7 ^ CO ^ N;
+assign V = AI7 ^ BI7 ^ COB ^ N;
 assign Z = ~|OUT;
 
 endmodule

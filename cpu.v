@@ -301,8 +301,9 @@ always @*
                             PC_temp = PC;
 
 
+        JMPI1:          PC_temp = { DIMUX, ADD + 8'd1 };
+
         JMP1,
-        JMPI1,
         JSR3,
         RTS3,           
         RTI4:           PC_temp = { DIMUX, ADD };
@@ -333,7 +334,6 @@ always @*
         BRA0,
         BRA2,
         BRK3,
-        JMPI1,
         JMP1,
         RTI4,
         RTS3:           PC_inc = 1;

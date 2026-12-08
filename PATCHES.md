@@ -15,9 +15,14 @@ sim/tb_fixes.v and the lockstep against the Kairos 6502 contract), so a test in 
 | 422ec5d | fix/brk-b-flag (614d5e2) | Pushed B flag comes from the live IRQ line in BRK2: BRK with IRQ high pushes B=0, IRQ dropping during entry pushes B=1 | B must be decided at entry (BRK=1, IRQ/NMI=0) | fix at cause, needs test | not sent |
 | f2de4b6 | fix/brk-adc-decode (15be80a) | adc_sbc / adc_bcd re-decoded in BRK0 from a data byte that is not an opcode: BRK changes C or V, and with D=1 the stack pointer is BCD-adjusted | BRK affects only I and S (MCS6500 manual) | fix at cause, needs test | not sent |
 | 205653f | fix/decimal-after-cld-sed (669fbcd) | ADC decoded right after CLD, SED or PLP runs in the old decimal mode | D sets the mode of every following ADC/SBC | fix at cause, needs test | not sent |
-| 77bc66f | none | Lost NMI and lost BRK around vector choice | First attempt; it removed the NMOS NMI takeover of BRK. Superseded by 0b318b9, kept because `ours` history is published | superseded | not sent, do not send |
+| 77bc66f | none | Lost NMI and lost BRK around vector choice | First attempt; it removed the NMOS NMI takeover of BRK. Superseded by 0b318b9, kept because `ours` history is published | superseded | never send; on no send list |
 | 0b318b9 | fix/nmi-lost-during-brk (151e7f1) | An NMI edge captured at the end of BRK2 is cleared in BRK3 after the vector was chosen, so that NMI is lost | One-line fix: clear NMI_edge in BRK2 with the vector choice; the NMOS takeover of BRK by an NMI edge in BRK0/BRK1 stays (project decision) | fix at cause, needs test | not sent |
-| b18eb0b | none | Three separate conformance bugs in one commit: (1) RMW does not write the old value back before the new one, (2) decimal ADC V flag taken after the decimal high adjust, (3) JMP (ind) carries into the pointer high byte at a page end | NMOS 6502 behaviour | fix at cause, needs test; must be split into three commits before upstreaming | not sent |
+| b18eb0b | split, see below | Three separate conformance bugs in one commit | NMOS 6502 behaviour | split into the three rows below; branch `ours-split` (7cf2b0c) = 0b318b9 + the three commits, tree identical to b18eb0b | send the three `fix/*` branches, never b18eb0b |
+| a0542e7 (ours-split) | fix/rmw-dummy-write (cc82696) | RMW does not write the old value back before the new one | NMOS 6502 writes the unmodified value in the cycle after the read | fix at cause, needs test | not sent |
+| 3ee8d59 (ours-split) | fix/decimal-adc-overflow (1d512e0) | Decimal ADC V taken from CO, which includes the decimal high adjust carry | NMOS ADC V comes from the binary carry | fix at cause, needs test | not sent |
+| 7cf2b0c (ours-split) | fix/jmp-indirect-page-wrap (46a57fc) | JMP ($xxFF) carries into the pointer high byte | NMOS increments only the pointer low byte | fix at cause, needs test | not sent |
 
 Known problems with the history (published, so not rewritten): b18eb0b carries a `Co-Authored-By` AI trailer
 and bundles three fixes; 77bc66f is reverted in effect by 0b318b9. The per-fix branches are the clean form.
+`ours-split` is the same tree as `ours` with b18eb0b split into three commits and no trailer; whether `ours`
+moves to it is an open decision.

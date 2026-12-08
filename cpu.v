@@ -813,6 +813,9 @@ always @(posedge clk )
         if( plp ) D <= ADD[3];
     end
 
+// D as written at this DECODE edge, for an ADC right after CLD/SED/PLP
+wire D_next = plp ? ADD[3] : cld ? 1'b0 : sed ? 1'b1 : D;
+
 /*
  * Update V flag
  */
@@ -1092,7 +1095,7 @@ always @(posedge clk )
      if( (state == DECODE || state == BRK0) && RDY )
         casex( IR )
                 8'b011x_xx01:   // ADC
-                                adc_bcd <= D;
+                                adc_bcd <= D_next;
 
                 default:        adc_bcd <= 0;
         endcase

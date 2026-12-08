@@ -425,6 +425,8 @@ always @*
     case( state )
         WRITE:   DO = ADD;
 
+        READ:    DO = DIMUX;
+
         JSR0,
         BRK0:    DO = PCH;
 
@@ -450,6 +452,7 @@ always @*
         JSR0,
         JSR1,
         PUSH1,
+        READ,
         WRITE:   WE = 1;
 
         INDX3,  // only if doing a STA, STX or STY

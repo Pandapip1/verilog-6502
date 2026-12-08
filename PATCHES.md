@@ -6,8 +6,9 @@ Nothing has been sent upstream. Each fix is also on its own branch `fix/<name>` 
 ready to propose.
 
 Kind: "fix at cause" = a bug in the core fixed where it is, upstreamable. "needs test" = the commit has no
-test inside this repository; the testbench that proves it lives in the Kairos project (kairos-cpus,
-sim/tb_fixes.v and the lockstep against the Kairos 6502 contract), so a test in upstream's form is still to be written.
+test inside this repository. The first five fixes are checked by an out-of-tree testbench (tb_fixes.v in our
+upstream-prep work area, tests 1-6) and by the lockstep against the Kairos 6502 contract; the three fixes split
+from b18eb0b are checked only by the lockstep. Upstream has no test form, so the form of an in-repo test is still to be decided.
 
 | Commit | Branch | Bug | Reason | Kind | Upstream status |
 |---|---|---|---|---|---|

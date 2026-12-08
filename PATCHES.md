@@ -23,7 +23,8 @@ from b18eb0b are checked only by the lockstep. Upstream has no test form, so the
 | 3ee8d59 (ours-split) | fix/decimal-adc-overflow (1d512e0) | Decimal ADC V taken from CO, which includes the decimal high adjust carry | NMOS ADC V comes from the binary carry | fix at cause, needs test | not sent |
 | 7cf2b0c (ours-split) | fix/jmp-indirect-page-wrap (46a57fc) | JMP ($xxFF) carries into the pointer high byte | NMOS increments only the pointer low byte | fix at cause, needs test | not sent |
 
-Known problems with the history (published, so not rewritten): b18eb0b carries a `Co-Authored-By` AI trailer
-and bundles three fixes; 77bc66f is reverted in effect by 0b318b9. The per-fix branches are the clean form.
-`ours-split` is the same tree as `ours` with b18eb0b split into three commits and no trailer; whether `ours`
-moves to it is an open decision.
+Known problems with the history: b18eb0b carries a `Co-Authored-By` AI trailer and bundles three fixes; 77bc66f is
+reverted in effect by 0b318b9. Resolution: `ours` stays as published and its history is not rewritten. Every fix is being
+rebuilt as new bot-signed commits without the AI trailer, on branches `fix/*-t` (each with its test, on a test/harness base).
+The Kairos pin will move to a new branch built from those, and only those commits are sent upstream, never anything on `ours`.
+`ours-split` (same tree as `ours`, b18eb0b split in three) is superseded by that rebuild.

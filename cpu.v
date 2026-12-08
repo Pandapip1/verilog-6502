@@ -146,6 +146,7 @@ reg cli;                // clear interrupt
 reg sei;                // set interrupt
 reg clv;                // clear overflow 
 reg brk;                // doing BRK
+reg hw_int;             // BRK sequence entered for IRQ/NMI
 
 reg res;                // in reset
 
@@ -433,7 +434,7 @@ always @*
 
         PUSH1:   DO = php ? P : ADD;
 
-        BRK2:    DO = (IRQ | NMI_edge) ? (P & 8'b1110_1111) : P;
+        BRK2:    DO = hw_int ? (P & 8'b1110_1111) : P;
 
         default: DO = regfile;
     endcase
@@ -1187,6 +1188,7 @@ always @(posedge clk )
         cld <= (IR == 8'hd8);
         sed <= (IR == 8'hf8);
         brk <= (IR == 8'h00);
+        hw_int <= (IRQ & ~I) | NMI_edge;
      end
 
 always @(posedge clk)
